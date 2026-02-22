@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Color Generator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: 0.5s;
+            padding-top: 100px;
+        }
+
+        h1 {
+            font-size: 35px;
+        }
+
+        select, button {
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        #message {
+            margin-top: 30px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .box {
+            width: 120px;
+            height: 120px;
+            margin: 30px auto;
+            border-radius: 10px;
+            transition: 0.5s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🌈 Mood Based Color Generator</h1>
+
+    <select id="mood">
+        <option value="">-- Select Your Mood --</option>
+        <option value="happy">Happy 😊</option>
+        <option value="sad">Sad 😢</option>
+        <option value="energetic">Energetic ⚡</option>
+        <option value="calm">Calm 🌿</option>
+    </select>
+
+    <br>
+
+    <button onclick="changeMood()">Generate</button>
+
+    <div class="box" id="colorBox"></div>
+
+    <div id="message"></div>
+
+    <script>
+        function changeMood() {
+
+            var mood = document.getElementById("mood").value;
+            var box = document.getElementById("colorBox");
+            var message = document.getElementById("message");
+
+            if (mood === "happy") {
+                document.body.style.backgroundColor = "#FFD93D";
+                box.style.backgroundColor = "#FF6B6B";
+                message.innerText = "Keep smiling! Your happiness is powerful!";
+            }
+
+            else if (mood === "sad") {
+                document.body.style.backgroundColor = "#6C757D";
+                box.style.backgroundColor = "#343A40";
+                message.innerText = "It's okay to feel sad. Better days are coming!";
+            }
+
+            else if (mood === "energetic") {
+                document.body.style.backgroundColor = "#FF5722";
+                box.style.backgroundColor = "#FFC107";
+                message.innerText = "You are unstoppable today! Go conquer!";
+            }
+
+            else if (mood === "calm") {
+                document.body.style.backgroundColor = "#A8DADC";
+                box.style.backgroundColor = "#457B9D";
+                message.innerText = "Stay relaxed. Peace looks good on you!";
+            }
+
+            else {
+                alert("Please select a mood first!");
+            }
+        }
+    </script>
+
+</body>
+</html>
